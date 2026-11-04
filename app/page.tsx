@@ -1,0 +1,117 @@
+"use client";
+
+import Link from "next/link";
+import { site } from "@/lib/content";
+import { HeroRainbow } from "@/components/HeroRainbow";
+import { RainbowText } from "@/components/RainbowText";
+import { Reveal } from "@/components/Sections";
+import { Timeline } from "@/components/Timeline";
+
+export default function Home() {
+  return (
+    <main id="home">
+      <HeroRainbow />
+
+      <section id="about" className="home-about-full section-shell" aria-labelledby="home-about-title">
+        <Reveal>
+          <p className="section-kicker">A LITTLE ABOUT ME</p>
+          <div className="home-about-intro">
+            <div className="home-about-title">
+              <span className="home-about-index">01 / ABOUT</span>
+              <h2 id="home-about-title">Curious by nature.<br /><RainbowText>Builder by choice.</RainbowText></h2>
+              <span className="home-about-title-accent" aria-hidden="true">✦</span>
+            </div>
+            <div className="home-about-bio">
+              <p className="hero-role">{site.role} <span>·</span> {site.location}</p>
+              <p>{site.intro}</p>
+              {site.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <a className="button button-secondary home-resume-link" href="/resume.pdf" download>Download resume ↓</a>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="home-about-details">
+          <Reveal className="home-about-profile-reveal">
+            <div className="profile-visual home-about-profile" aria-label="Vraj Shah, AI Automation Developer">
+              <span className="profile-orbit orbit-a" />
+              <span className="profile-orbit orbit-b" />
+              <span className="profile-initials">VS</span>
+              <span className="profile-location">{site.location}</span>
+            </div>
+          </Reveal>
+
+          <Reveal className="home-about-education-reveal">
+            <div className="home-about-card home-about-education">
+              <p className="section-kicker">EDUCATION</p>
+              <h3>Foundations for <RainbowText>what's next.</RainbowText></h3>
+              <div className="education-grid">
+                {site.education.map((item) => (
+                  <article className="education-card" key={item.school}>
+                    <span>EDUCATION</span>
+                    <h4>{item.school}</h4>
+                    <p>{item.degree}</p>
+                    <small>{item.detail}</small>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <section className="home-about-journey page-section" aria-labelledby="home-about-journey-title">
+          <Reveal>
+            <p className="section-kicker">THE AI & AUTOMATION JOURNEY</p>
+            <h3 id="home-about-journey-title">Learning by <RainbowText>building.</RainbowText></h3>
+            <p className="home-about-supporting-copy">My internships have let me explore practical Python, AI, Generative AI, Agentic AI, deep learning, and workflow automation through hands-on application work.</p>
+            <Timeline items={site.experiences} />
+          </Reveal>
+        </section>
+
+        <section className="home-about-skills page-section" aria-labelledby="home-about-skills-title">
+          <Reveal>
+            <p className="section-kicker">SKILLS & AREAS OF INTEREST</p>
+            <h3 id="home-about-skills-title">Tools I like <RainbowText>to think with.</RainbowText></h3>
+            <div className="skills-grid">
+              {site.skills.map((group, index) => (
+                <article className="skill-group" key={group.group}>
+                  <div className="skill-group-title"><span>0{index + 1}</span>{group.group}</div>
+                  <div className="skill-chips">
+                    {group.items.map((skill) => <span className="skill-chip" key={skill}>{skill}</span>)}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="home-about-interest-card">
+              <div>
+                <span className="home-about-interest-mark" aria-hidden="true">✦</span>
+                <div><p className="section-kicker">WHAT I'M CURIOUS ABOUT</p><p className="home-about-interest-copy">Generative AI, agentic AI, retrieval-augmented generation, and thoughtful workflow automation.</p></div>
+              </div>
+              <Link className="text-link" href="/curiosity">Explore my curiosity page ↗</Link>
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="home-about-finish page-section" aria-label="More about Vraj">
+          <Reveal>
+            <div className="home-about-card home-about-certifications">
+              <p className="section-kicker">CERTIFICATIONS</p>
+              <div className="cert-list">
+                {site.certifications.map((certification, index) => (
+                  <div key={certification}><span>✦ 0{index + 1}</span>{certification}</div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+          <Reveal>
+            <div className="home-about-card home-about-off-clock">
+              <p className="section-kicker">OFF THE CLOCK</p>
+              <h3>Still following <RainbowText>curiosity.</RainbowText></h3>
+              <p>I speak {site.languages.join(", ")} and enjoy learning new tools, sketching ideas, and turning workflows into small experiments beyond the day-to-day work.</p>
+              <Link className="text-link" href="/curiosity">Visit the curiosity page ↗</Link>
+            </div>
+          </Reveal>
+        </section>
+      </section>
+    </main>
+  );
+}

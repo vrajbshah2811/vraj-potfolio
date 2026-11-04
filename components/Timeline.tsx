@@ -1,0 +1,3 @@
+"use client";
+import { motion } from "framer-motion";
+export function Timeline({items}:{items:{company:string;place:string;role:string;duration:string;points:string[]}[]}){return <div className="timeline">{items.map((item,i)=><motion.article className="timeline-item" key={item.company} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{delay:i*.08}}><div className="timeline-dot"/><div className="timeline-meta">{item.duration} · {item.place}</div><h3>{item.role}</h3><h4>{item.company}</h4><ul>{item.points.map(p=><li key={p}>{p}</li>)}</ul></motion.article>)}</div>}
