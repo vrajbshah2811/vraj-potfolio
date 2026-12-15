@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import type { ProjectCaseStudy as ProjectCaseStudyData } from "@/lib/project-case-studies";
 
@@ -16,6 +17,7 @@ type Project = {
   github: string;
   demo: string;
   number: string;
+  image?: string;
 };
 
 function isRealExternalLink(value: string) {
@@ -107,8 +109,21 @@ export function ProjectCaseStudy({
         </div>
         <div className="case-hero-visual">
           <div className="case-visual-heading"><span>PROJECT FLOW</span><span>{project.number}</span></div>
-          <ArchitectureDiagram nodes={details.architecture} label={`${project.title} project flow`} compact />
-          <span className="case-illustration-note">Illustrative workflow · not a product screenshot</span>
+          {project.image ? (
+            <div className="case-hero-image">
+              <Image
+                src={project.image}
+                alt={`${project.title} project preview`}
+                fill
+                sizes="(max-width: 850px) calc(100vw - 64px), 45vw"
+              />
+            </div>
+          ) : (
+            <ArchitectureDiagram nodes={details.architecture} label={`${project.title} project flow`} compact />
+          )}
+          <span className="case-illustration-note">
+            {project.image ? "Project image" : "Illustrative workflow · not a product screenshot"}
+          </span>
         </div>
       </header>
 

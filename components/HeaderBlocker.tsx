@@ -6,9 +6,10 @@ import { SoundToggle, ThemeToggle } from "./Controls";
 
 const links = [
 	["Home", "/"],
-	["Projects", "/projects"],
+	["About", "/curiosity"],
+	["Project", "/projects"],
+	["Blog", "/blog"],
 	["Games", "/games"],
-	["Curiosity", "/curiosity"],
 	["Contact", "/contact"],
 ];
 

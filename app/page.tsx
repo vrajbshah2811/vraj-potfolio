@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { site } from "@/lib/content";
 import { HeroRainbow } from "@/components/HeroRainbow";
 import { RainbowText } from "@/components/RainbowText";
@@ -8,6 +10,9 @@ import { Reveal } from "@/components/Sections";
 import { Timeline } from "@/components/Timeline";
 
 export default function Home() {
+  const [activeSkillGroup, setActiveSkillGroup] = useState("AI & Machine Learning");
+  const selectedSkillGroup = site.skills.find((group) => group.group === activeSkillGroup) ?? site.skills[0];
+
   return (
     <main id="home">
       <HeroRainbow />
@@ -33,9 +38,15 @@ export default function Home() {
         <div className="home-about-details">
           <Reveal className="home-about-profile-reveal">
             <div className="profile-visual home-about-profile" aria-label="Vraj Shah, AI Automation Developer">
+              <Image
+                className="profile-photo"
+                src="/profile.jpg"
+                alt="Vraj Shah"
+                fill
+                sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 850px) 32vw, 28vw"
+              />
               <span className="profile-orbit orbit-a" />
               <span className="profile-orbit orbit-b" />
-              <span className="profile-initials">VS</span>
               <span className="profile-location">{site.location}</span>
             </div>
           </Reveal>
@@ -71,13 +82,28 @@ export default function Home() {
           <Reveal>
             <p className="section-kicker">SKILLS & AREAS OF INTEREST</p>
             <h3 id="home-about-skills-title">Tools I like <RainbowText>to think with.</RainbowText></h3>
-            <div className="skills-grid">
-              {site.skills.map((group, index) => (
-                <article className="skill-group" key={group.group}>
-                  <div className="skill-group-title"><span>0{index + 1}</span>{group.group}</div>
-                  <div className="skill-chips">
-                    {group.items.map((skill) => <span className="skill-chip" key={skill}>{skill}</span>)}
-                  </div>
+            <div className="skills-tabs" role="tablist" aria-label="Skill categories">
+              {site.skills.map((group) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeSkillGroup === group.group}
+                  aria-controls="skills-panel"
+                  className={activeSkillGroup === group.group ? "skills-tab is-active" : "skills-tab"}
+                  key={group.group}
+                  onClick={() => setActiveSkillGroup(group.group)}
+                >
+                  {group.group}
+                </button>
+              ))}
+            </div>
+            <div className="skills-grid" id="skills-panel" role="tabpanel" aria-label={`${selectedSkillGroup.group} skills`}>
+              {selectedSkillGroup.items.map((skill, index) => (
+                <article className={`skill-card skill-card-${index % 6}`} key={skill}>
+                  <span className="skill-card-mark" aria-hidden="true">
+                    {skill.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase()}
+                  </span>
+                  <h4>{skill}</h4>
                 </article>
               ))}
             </div>
@@ -86,7 +112,7 @@ export default function Home() {
                 <span className="home-about-interest-mark" aria-hidden="true">✦</span>
                 <div><p className="section-kicker">WHAT I'M CURIOUS ABOUT</p><p className="home-about-interest-copy">Generative AI, agentic AI, retrieval-augmented generation, and thoughtful workflow automation.</p></div>
               </div>
-              <Link className="text-link" href="/curiosity">Explore my curiosity page ↗</Link>
+              <Link className="text-link" href="/curiosity">Explore my About page ↗</Link>
             </div>
           </Reveal>
         </section>
@@ -107,7 +133,7 @@ export default function Home() {
               <p className="section-kicker">OFF THE CLOCK</p>
               <h3>Still following <RainbowText>curiosity.</RainbowText></h3>
               <p>I speak {site.languages.join(", ")} and enjoy learning new tools, sketching ideas, and turning workflows into small experiments beyond the day-to-day work.</p>
-              <Link className="text-link" href="/curiosity">Visit the curiosity page ↗</Link>
+              <Link className="text-link" href="/curiosity">Visit my About page ↗</Link>
             </div>
           </Reveal>
         </section>

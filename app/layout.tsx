@@ -9,6 +9,7 @@ import { FooterPeek } from "@/components/FooterPeek";
 import { PageTransition } from "@/components/PageTransition";
 import SplashCursor from "@/components/SplashCursor";
 export const metadata: Metadata = {
+ metadataBase: new URL("http://localhost:3000"),
  title: "Vraj Shah — AI Automation Developer",
  description: "Vraj Shah is an AI Automation Developer in Ahmedabad, India, building useful AI systems and thoughtful workflow automation.",
  openGraph: { title: "Vraj Shah — AI Automation Developer", description: "Curious about AI, practical projects and thoughtful automation.", images: ["/og-image.svg"], type: "website" },

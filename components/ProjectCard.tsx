@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 type Project = {
@@ -13,6 +14,7 @@ type Project = {
   tech: string[];
   number: string;
   color: string;
+  image?: string;
 };
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -28,7 +30,17 @@ export function ProjectCard({ project }: { project: Project }) {
           <span>{project.number}</span>
         </div>
         <div className={`project-art project-art-${project.color}`} aria-hidden="true">
-          <span>{project.number}</span><i /><i /><i />
+          {project.image ? (
+            <Image
+              className="project-art-image"
+              src={project.image}
+              alt=""
+              fill
+              sizes="(max-width: 700px) calc(100vw - 34px), (max-width: 850px) 50vw, 33vw"
+            />
+          ) : (
+            <><span>{project.number}</span><i /><i /><i /></>
+          )}
         </div>
         <h3>{project.title}</h3>
         <p>{project.description}</p>

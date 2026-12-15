@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { playground, site } from "@/lib/content";
 import { YellowHoodieMascot } from "./YellowHoodieMascot";
 import { useSound } from "./SoundProvider";
@@ -341,7 +342,15 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
   const countryCard = (
     <motion.article key="country" className="play-card country-card" whileHover={reducedMotion ? undefined : { y: -4 }}>
       <div className="play-card-head"><span>02 / HOME BASE</span><span className="country-pin" aria-hidden="true">⌖</span></div>
-      <div className="country-flag" role="img" aria-label="Flag of India"><span>🇮🇳</span></div>
+      <div className="country-flag" role="img" aria-label="Flag of India">
+        <Image
+          className="country-flag-image"
+          src="/india-flag.png"
+          alt=""
+          fill
+          sizes="43px"
+        />
+      </div>
       <p className="country-name">{playground.country}</p>
       <p className="country-city">{playground.city.split(",")[0]}, {playground.state}</p>
       <div className="country-clock"><span>{playground.timeZoneLabel}</span><strong>{clock}</strong></div>
@@ -352,7 +361,15 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
   const identityCard = (
     <motion.article key="identity" className="play-card identity-card" whileHover={reducedMotion ? undefined : { y: -4 }}>
       <div className="play-card-head"><span>03 / A LITTLE ABOUT ME</span><span className="identity-sparkle">✦</span></div>
-      <div className="identity-monogram" aria-hidden="true">VS</div>
+      <div className="identity-monogram">
+        <Image
+          className="identity-photo"
+          src="/vraj-img.jpeg"
+          alt="Vraj Shah profile photo"
+          fill
+          sizes="34px"
+        />
+      </div>
       <h3>{site.name}</h3>
       <p>{site.role}</p>
       <span className="identity-location">{site.location}</span>
