@@ -71,7 +71,7 @@ function isEditableTarget(target: EventTarget | null) {
 }
 
 export function Playground({ showIntro = true }: { showIntro?: boolean }) {
-  const { play, enabled } = useSound();
+  const { play } = useSound();
   const reducedMotion = useReducedMotion();
   const [clock, setClock] = useState("");
   const [distance, setDistance] = useState("");
@@ -103,11 +103,11 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
   const audioContext = useRef<AudioContext | null>(null);
   const activeVoices = useRef(new Set<OscillatorNode>());
   const keyTimers = useRef(new Map<string, number>());
-  const soundConfig = useRef({ enabled, muted: keyboardMuted, volume, mode: soundMode });
+  const soundConfig = useRef({ muted: keyboardMuted, volume, mode: soundMode });
 
   useEffect(() => {
-    soundConfig.current = { enabled, muted: keyboardMuted, volume, mode: soundMode };
-  }, [enabled, keyboardMuted, volume, soundMode]);
+    soundConfig.current = { muted: keyboardMuted, volume, mode: soundMode };
+  }, [keyboardMuted, volume, soundMode]);
 
   useEffect(() => {
     const tick = () => setClock(new Intl.DateTimeFormat("en-IN", {
@@ -148,46 +148,55 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
 
   const playNote = useCallback(async (key: MusicalKey) => {
     const config = soundConfig.current;
-    if (!config.enabled || config.muted || config.volume === 0) return;
+    if (config.muted || config.volume === 0) return;
 
     try {
-      const context = audioContext.current ?? new window.AudioContext();
-      audioContext.current = context;
-      if (context.state === "suspended") await context.resume();
+      const AudioContextConstructor = window.AudioContext
+        || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioContextConstructor) {
+        throw new Error("Web Audio is not supported in this browser.");
+      }
+
+      let context = audioContext.current;
+      if (!context || context.state === "closed") {
+        context = new AudioContextConstructor();
+        audioContext.current = context;
+      }
+      if (context.state !== "running") await context.resume();
+      if (context.state !== "running") throw new Error("The audio context could not be started.");
 
       const now = context.currentTime;
-      const oscillator = context.createOscillator();
-      const envelope = context.createGain();
       const mode = config.mode;
-      oscillator.type = mode === "Retro" ? "square" : mode === "Soft Synth" ? "sine" : "triangle";
-      oscillator.frequency.setValueAtTime(notes[key], now);
-      envelope.gain.setValueAtTime(0.0001, now);
-      envelope.gain.exponentialRampToValueAtTime(
-        config.volume * (mode === "Retro" ? 0.035 : 0.075),
-        now + (mode === "Mechanical" ? 0.004 : 0.018),
-      );
-      const duration = mode === "Piano" ? 0.55 : mode === "Soft Synth" ? 0.42 : mode === "Retro" ? 0.28 : 0.14;
-      envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      oscillator.connect(envelope);
-      envelope.connect(context.destination);
-      activeVoices.current.add(oscillator);
-      oscillator.onended = () => activeVoices.current.delete(oscillator);
-      oscillator.start(now);
-      oscillator.stop(now + duration + 0.02);
+      const partials = mode === "Piano"
+        ? [{ ratio: 1, level: 0.7, decay: 0.62 }, { ratio: 2, level: 0.2, decay: 0.34 }, { ratio: 3, level: 0.08, decay: 0.2 }]
+        : [{ ratio: 1, level: 1, decay: mode === "Soft Synth" ? 0.42 : mode === "Retro" ? 0.28 : 0.14 }];
+      const waveform: OscillatorType = mode === "Retro" ? "square" : mode === "Mechanical" ? "triangle" : "sine";
 
-      if (mode === "Piano") {
-        const overtone = context.createOscillator();
-        const overtoneGain = context.createGain();
-        overtone.type = "sine";
-        overtone.frequency.setValueAtTime(notes[key] * 2, now);
-        overtoneGain.gain.setValueAtTime(config.volume * 0.009, now);
-        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.58);
-        overtone.connect(overtoneGain);
-        overtoneGain.connect(context.destination);
-        activeVoices.current.add(overtone);
-        overtone.onended = () => activeVoices.current.delete(overtone);
-        overtone.start(now);
-        overtone.stop(now + duration * 0.6);
+      for (const partial of partials) {
+        if (activeVoices.current.size >= 48) {
+          activeVoices.current.values().next().value?.stop();
+        }
+
+        const oscillator = context.createOscillator();
+        const envelope = context.createGain();
+        oscillator.type = waveform;
+        oscillator.frequency.setValueAtTime(notes[key] * partial.ratio, now);
+        envelope.gain.setValueAtTime(0.0001, now);
+        envelope.gain.linearRampToValueAtTime(
+          config.volume * partial.level,
+          now + (mode === "Mechanical" ? 0.004 : 0.009),
+        );
+        envelope.gain.exponentialRampToValueAtTime(0.0001, now + partial.decay);
+        oscillator.connect(envelope);
+        envelope.connect(context.destination);
+        activeVoices.current.add(oscillator);
+        oscillator.onended = () => {
+          activeVoices.current.delete(oscillator);
+          oscillator.disconnect();
+          envelope.disconnect();
+        };
+        oscillator.start(now);
+        oscillator.stop(now + partial.decay + 0.02);
       }
       setAudioError("");
     } catch (error) {
@@ -415,7 +424,7 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
           {keyboardMuted ? "Unmute keys" : "Mute keys"}
         </button>
       </div>
-      <p className="play-muted">Click a key or play Q–P · {!enabled ? "Site sound is muted" : keyboardMuted ? "Keyboard muted" : soundMode}</p>
+      <p className="play-muted">Click a key or play Q–P · {keyboardMuted ? "Keyboard muted" : volume === 0 ? "Volume is at zero" : soundMode}</p>
       {audioError && <p className="audio-error" role="status">{audioError}</p>}
     </motion.article>
   );

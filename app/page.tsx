@@ -9,6 +9,61 @@ import { RainbowText } from "@/components/RainbowText";
 import { Reveal } from "@/components/Sections";
 import { Timeline } from "@/components/Timeline";
 
+const skillDescriptions: Record<string, string> = {
+  Python: "Write automation scripts and build practical AI/ML applications and prototypes.",
+  C: "Apply programming fundamentals to write structured, efficient C programs.",
+  "Machine Learning": "Explore data-driven models for prediction, classification, and pattern recognition.",
+  "Deep Learning": "Experiment with neural-network approaches using tools such as TensorFlow.",
+  "Generative AI": "Build useful generative-AI applications, from chat experiences to creative tools.",
+  "Agentic AI": "Explore AI agents that use tools and coordinate multi-step tasks.",
+  NLP: "Analyze and compare text for practical tasks such as resume-to-role matching.",
+  "Computer Vision": "Process images and video for applications such as vehicle detection and counting.",
+  RAG: "Combine knowledge retrieval and generated responses in RAG-based systems.",
+  TensorFlow: "Experiment with deep-learning models for AI and machine-learning applications.",
+  "Scikit-learn": "Apply machine-learning tools to text analysis and other data workflows.",
+  FastAPI: "Build Python APIs for application features and AI-backed services.",
+  LangChain: "Build LLM-powered applications, retrieval pipelines, and intelligent agents.",
+  OpenCV: "Work with image and video processing for computer-vision applications.",
+  NumPy: "Use numerical arrays and core scientific-computing operations in Python.",
+  Pandas: "Load, inspect, and transform structured data for analysis workflows.",
+  Matplotlib: "Visualize data and experiment results with charts and plots.",
+  Streamlit: "Create lightweight interactive interfaces for Python applications.",
+  MySQL: "Store and query structured data for application workflows.",
+  n8n: "Connect services and automate AI-enabled workflows with visual automation.",
+  "VS Code": "Organize coding, debugging, and project work in Visual Studio Code.",
+  Excel: "Organize and review tabular data with spreadsheet workflows.",
+  "API Integration": "Connect applications and services through their APIs.",
+  "Workflow Automation": "Coordinate applications and services to reduce repetitive tasks.",
+};
+
+function SkillFlipCard({ skill, index }: { skill: string; index: number }) {
+  const [flipped, setFlipped] = useState(false);
+
+  return (
+    <button
+      type="button"
+      className={`skill-card skill-card-${index % 6}${flipped ? " is-flipped" : ""}`}
+      aria-pressed={flipped}
+      aria-label={`${skill}: ${flipped ? "show skill name" : "show skill details"}`}
+      onClick={() => setFlipped((current) => !current)}
+    >
+      <span className="skill-card-inner">
+        <span className="skill-card-face skill-card-front" aria-hidden={flipped}>
+          <span className="skill-card-mark" aria-hidden="true">
+            {skill.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase()}
+          </span>
+          <span className="skill-card-name">{skill}</span>
+        </span>
+        <span className="skill-card-face skill-card-back" aria-hidden={!flipped}>
+          <span className="skill-card-back-title">{skill}</span>
+          <span className="skill-card-description">{skillDescriptions[skill]}</span>
+          <span className="skill-card-hint">Click to flip back</span>
+        </span>
+      </span>
+    </button>
+  );
+}
+
 export default function Home() {
   const [activeSkillGroup, setActiveSkillGroup] = useState("AI & Machine Learning");
   const selectedSkillGroup = site.skills.find((group) => group.group === activeSkillGroup) ?? site.skills[0];
@@ -99,12 +154,7 @@ export default function Home() {
             </div>
             <div className="skills-grid" id="skills-panel" role="tabpanel" aria-label={`${selectedSkillGroup.group} skills`}>
               {selectedSkillGroup.items.map((skill, index) => (
-                <article className={`skill-card skill-card-${index % 6}`} key={skill}>
-                  <span className="skill-card-mark" aria-hidden="true">
-                    {skill.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase()}
-                  </span>
-                  <h4>{skill}</h4>
-                </article>
+                <SkillFlipCard key={skill} skill={skill} index={index} />
               ))}
             </div>
             <div className="home-about-interest-card">
