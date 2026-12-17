@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 							intensity={0.55}
 							glow={0.12}
 							quality="low"
-							clickSplash={false}
+							clickSplash={true}
 							intro={false}
 							theme="dark"
 							zIndex={5}

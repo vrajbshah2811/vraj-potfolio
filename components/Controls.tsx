@@ -19,6 +19,6 @@ export function ThemeToggle() {
 }
 
 export function SoundToggle() {
-  const { enabled, toggle, play } = useSound();
-  return <button className="text-button" type="button" onClick={() => { toggle(); if (!enabled) setTimeout(() => play("click"), 0); }}>{enabled ? "Disable sounds" : "Enable sounds"}</button>;
+  const { enabled, toggle } = useSound();
+  return <button className="text-button" type="button" onClick={toggle}>{enabled ? "Disable sounds" : "Enable sounds"}</button>;
 }

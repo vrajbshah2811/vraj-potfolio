@@ -354,7 +354,7 @@ export function HeroRainbow() {
 
       <style jsx>{`
         .hero-split {
-          min-height: 100svh;
+          min-height: calc(100svh - 82px);
           position: relative;
           overflow: hidden;
           background: var(--hero-background);
@@ -588,11 +588,15 @@ export function HeroRainbow() {
         }
 
         @media(max-width: 850px) {
+          .hero-split {
+            min-height: 0;
+          }
+
           .hero-layout {
             grid-template-columns: 1fr;
             text-align: center;
             gap: 0;
-            padding: 32px 0 44px;
+            padding: 24px 0 20px;
           }
 
           .hero-copy {
@@ -600,7 +604,23 @@ export function HeroRainbow() {
           }
 
           .hero-greeting {
-            margin-bottom: 25px;
+            margin-bottom: 18px;
+          }
+
+          .hero-role {
+            margin-top: 20px;
+          }
+
+          .hero-description {
+            margin: 16px auto;
+          }
+
+          .hero-actions {
+            margin-top: 18px;
+          }
+
+          .hero-location {
+            margin-top: 14px;
           }
 
           .hero-copy h1 {
@@ -616,12 +636,8 @@ export function HeroRainbow() {
             justify-content: center;
           }
 
-          .hero-location {
-            margin-top: 20px;
-          }
-
           .hero-visual {
-            min-height: 360px;
+            min-height: 300px;
             margin-top: -5px;
           }
 
@@ -639,11 +655,11 @@ export function HeroRainbow() {
         @media(max-width: 480px) {
           .hero-layout {
             width: 94%;
-            padding-top: 26px;
+            padding: 20px 0 18px;
           }
 
           .hero-visual {
-            min-height: 300px;
+            min-height: 250px;
           }
 
           .rainbow-arc {
@@ -658,6 +674,63 @@ export function HeroRainbow() {
 
           .hero-bottom {
             bottom: 12px;
+          }
+        }
+
+        @media(max-width: 850px) and (min-width: 700px) and (orientation: landscape) {
+          .hero-layout {
+            grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+            gap: 12px;
+            padding: 10px 0 24px;
+            text-align: left;
+          }
+
+          .hero-copy {
+            margin: 0;
+          }
+
+          .hero-greeting {
+            margin-bottom: 14px;
+            padding: 8px 12px;
+            font-size: .78rem;
+          }
+
+          .hero-copy h1 {
+            font-size: clamp(2.8rem, 6vw, 3.5rem);
+          }
+
+          .hero-role {
+            margin-top: 16px;
+            padding: 8px 12px;
+            font-size: .82rem;
+          }
+
+          .hero-description {
+            margin: 12px 0;
+            font-size: .84rem;
+            line-height: 1.5;
+          }
+
+          .hero-actions {
+            justify-content: flex-start;
+            gap: 9px;
+            margin-top: 12px;
+          }
+
+          .hero-primary,
+          .hero-secondary {
+            padding: 10px 12px;
+            font-size: .82rem;
+          }
+
+          .hero-location {
+            margin-top: 10px;
+            font-size: .76rem;
+          }
+
+          .hero-visual {
+            min-height: 300px;
+            margin-top: 0;
           }
         }
 
