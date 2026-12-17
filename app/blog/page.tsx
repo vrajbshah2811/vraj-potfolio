@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { RainbowText } from "@/components/RainbowText";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog — Vraj Shah",
-  description: "A practical guide to building and implementing a modern Next.js portfolio inspired by Vraj Shah's portfolio.",
-};
+export const metadata = createPageMetadata({
+  title: "Portfolio Build Guide",
+  description: "A practical guide by Vraj Shah to building this Next.js portfolio, covering its App Router structure, design choices, interactions, and production checks.",
+  path: "/blog",
+});
 
 const steps = [
   {

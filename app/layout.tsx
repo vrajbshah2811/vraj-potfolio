@@ -8,19 +8,55 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { FooterPeek } from "@/components/FooterPeek";
 import { PageTransition } from "@/components/PageTransition";
 import SplashCursor from "@/components/SplashCursor";
+import { site } from "@/lib/content";
+import { siteUrl } from "@/lib/seo";
+
+const pageTitle = "Vraj Shah | AI/ML Developer & Python Developer";
+const pageDescription = "Vraj Shah is an AI/ML and Python developer and AI automation engineer in Ahmedabad, India, building machine-learning applications and useful workflow automation.";
+
 export const metadata: Metadata = {
- metadataBase: new URL("http://localhost:3000"),
- title: "Vraj Shah — AI Automation Developer",
- description: "Vraj Shah is an AI Automation Developer in Ahmedabad, India, building useful AI systems and thoughtful workflow automation.",
- openGraph: { title: "Vraj Shah — AI Automation Developer", description: "Curious about AI, practical projects and thoughtful automation.", images: ["/og-image.svg"], type: "website" },
- twitter: { card: "summary_large_image", title: "Vraj Shah — AI Automation Developer", images: ["/og-image.svg"] },
- icons: { icon: "/favicon.svg" }
+  metadataBase: new URL(siteUrl),
+  title: { default: pageTitle, template: "%s | Vraj Shah" },
+  description: pageDescription,
+  alternates: { canonical: siteUrl },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    url: siteUrl,
+    title: pageTitle,
+    description: pageDescription,
+    locale: "en_IN",
+    images: [{ url: "/og-image.svg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: ["/og-image.svg"],
+  },
+  icons: { icon: "/favicon.svg" },
 };
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "AI/ML Developer, Python Developer, and AI Automation Engineer",
+  url: siteUrl,
+  sameAs: [site.linkedin, "https://github.com/vrajbshah2811"],
+};
+
 const themeScript = `try{const t=localStorage.getItem('vraj-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+				/>
+			</head>
 			<body>
 				<ThemeProvider>
 					<SoundProvider>

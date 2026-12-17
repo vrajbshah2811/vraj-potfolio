@@ -1,5 +1,12 @@
 import { ProjectsGallery } from "@/components/ProjectsGallery";
 import { RainbowText } from "@/components/RainbowText";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "AI, Machine Learning & Python Projects",
+  description: "Explore Vraj Shah's AI and machine-learning projects, including Python, computer vision, RAG, and workflow automation.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

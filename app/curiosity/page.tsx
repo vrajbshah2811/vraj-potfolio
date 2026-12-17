@@ -1,6 +1,13 @@
 import { Playground } from "@/components/Playground";
 import { RainbowText } from "@/components/RainbowText";
 import { CuriosityExplorer } from "@/components/CuriosityExplorer";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "About",
+  description: "Learn about Vraj Shah through his interactive curiosity page, creative technology experiments, and hands-on playground.",
+  path: "/curiosity",
+});
 
 export default function CuriosityPage() {
   return (

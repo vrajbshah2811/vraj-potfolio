@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { ContactExperience } from "@/components/ContactExperience";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact — Vraj Shah",
-  description: "Get in touch with Vraj Shah about AI, automation, creative projects, and interesting opportunities.",
-};
+export const metadata = createPageMetadata({
+  title: "Contact",
+  description: "Contact Vraj Shah, an AI/ML and Python developer, about machine learning, AI automation, collaboration, and project opportunities.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return <ContactExperience />;
