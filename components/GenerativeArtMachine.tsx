@@ -88,6 +88,7 @@ function presetName(pattern: Pattern): Preset {
 
 export function GenerativeArtMachine() {
   const [powered, setPowered] = useState(true);
+  const [inView, setInView] = useState(false);
   const [settings, setSettings] = useState<Settings>(initialSettings);
   const [selectedPreset, setSelectedPreset] = useState<Preset | null>("Wave Flow");
   const reducedMotion = useReducedMotion();
@@ -107,11 +108,28 @@ export function GenerativeArtMachine() {
   }, [settings]);
 
   useEffect(() => {
-    if (!powered || reducedMotion) return;
+    const screen = screenSvgRef.current;
+    if (!screen) return;
+    if (!("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      rootMargin: "100px",
+    });
+    observer.observe(screen);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!powered || reducedMotion || !inView) return;
 
     let frame = 0;
     let previousTimestamp: number | null = null;
     const animate = (timestamp: number) => {
+      frame = 0;
+      if (document.hidden) return;
       if (previousTimestamp !== null) {
         animationTime.current += Math.min((timestamp - previousTimestamp) / 1000, 0.05);
       }
@@ -126,9 +144,26 @@ export function GenerativeArtMachine() {
       frame = window.requestAnimationFrame(animate);
     };
 
-    frame = window.requestAnimationFrame(animate);
-    return () => window.cancelAnimationFrame(frame);
-  }, [powered, reducedMotion]);
+    const startAnimation = () => {
+      if (!document.hidden && !frame) frame = window.requestAnimationFrame(animate);
+    };
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+        previousTimestamp = null;
+      } else {
+        startAnimation();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    startAnimation();
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [powered, reducedMotion, inView]);
 
   const changeAmplitude = (amplitude: number) => {
     setSettings((current) => ({ ...current, amplitude }));

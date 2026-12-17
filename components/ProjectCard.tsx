@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type Project = {
   slug: string;
@@ -18,8 +18,10 @@ type Project = {
 };
 
 export function ProjectCard({ project }: { project: Project }) {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <motion.article className={`project-card ${project.color}`} whileHover={{ y: -5 }}>
+    <motion.article className={`project-card ${project.color}`} whileHover={reducedMotion ? undefined : { y: -5 }}>
       <Link
         className="project-card-link"
         href={`/projects/${project.slug}`}

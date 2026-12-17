@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 
@@ -18,7 +18,12 @@ export function HeroRainbow() {
   const [gaze, setGaze] = useState({ x: 0, y: 0 });
   const [blinking, setBlinking] = useState(false);
   const [mascotAction, setMascotAction] = useState(false);
+  const mascotTimer = useRef<number | null>(null);
   const reduced = useReducedMotion();
+
+  useEffect(() => () => {
+    if (mascotTimer.current !== null) window.clearTimeout(mascotTimer.current);
+  }, []);
 
   useEffect(() => {
     if (reduced) return;
@@ -167,8 +172,13 @@ export function HeroRainbow() {
               className="hero-boy-control"
               aria-label="Vraj's mascot. Click to make it wave."
               onClick={() => {
+                if (reduced) return;
                 setMascotAction(true);
-                window.setTimeout(() => setMascotAction(false), 700);
+                if (mascotTimer.current !== null) window.clearTimeout(mascotTimer.current);
+                mascotTimer.current = window.setTimeout(() => {
+                  setMascotAction(false);
+                  mascotTimer.current = null;
+                }, 700);
               }}
               style={{ width: "100%", display: "block", padding: 0, border: 0, background: "transparent" }}
             >
@@ -659,11 +669,11 @@ export function HeroRainbow() {
           }
 
           .hero-visual {
-            min-height: 250px;
+            min-height: clamp(260px, 70vw, 300px);
           }
 
           .rainbow-arc {
-            width: 125%;
+            width: 100%;
           }
 
           .rainbow-caption {

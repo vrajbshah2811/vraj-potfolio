@@ -4,7 +4,7 @@ import { useSound } from "./SoundProvider";
 export function CustomCursor(){
  const dot=useRef<HTMLDivElement>(null),ring=useRef<HTMLDivElement>(null),{play}=useSound();
  useEffect(()=>{
-	if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+	const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const finePointer=matchMedia("(pointer: fine)").matches&&!matchMedia("(pointer: coarse)").matches;
 	let x=-100,y=-100,rx=x,ry=y,raf=0;
 	const onMove=(event:PointerEvent)=>{
@@ -15,7 +15,9 @@ export function CustomCursor(){
 	 if(finePointer&&!raf)raf=requestAnimationFrame(loop);
 	};
 	const onClick=(event:MouseEvent)=>{
-	 play("pop");
+	 const target=event.target;
+	 if(!(target instanceof Element&&target.closest("[data-sound-exempt]")))play("pop");
+	 if(reducedMotion||!finePointer)return;
 	 const colors=["#c987ff","#ffd04a","#6266ff","#00e879"];
 	 const ripple=document.createElement("span");
 	 ripple.className="cursor-ripple";
@@ -43,13 +45,13 @@ export function CustomCursor(){
 	 if(ring.current)ring.current.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
 	 if(Math.abs(x-rx)>.12||Math.abs(y-ry)>.12)raf=requestAnimationFrame(loop);
 	};
-	if(finePointer){
+	if(finePointer&&!reducedMotion){
 	 document.documentElement.classList.add("custom-cursor-active");
 	 addEventListener("pointermove",onMove,{passive:true});
 	}
 	addEventListener("click",onClick,{passive:true});
 	return()=>{
-	 if(finePointer){
+	 if(finePointer&&!reducedMotion){
 		document.documentElement.classList.remove("custom-cursor-active");
 		removeEventListener("pointermove",onMove);
 		cancelAnimationFrame(raf);

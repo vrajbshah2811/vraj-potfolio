@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { site } from "@/lib/content";
 import { YellowHoodieMascot } from "./YellowHoodieMascot";
@@ -39,6 +39,11 @@ export function ContactExperience() {
   const [notice, setNotice] = useState<FormNotice>(null);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState("");
+  const copiedTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+  }, []);
 
   const copyToClipboard = async (label: string, value: string) => {
     try {
@@ -48,7 +53,8 @@ export function ContactExperience() {
     } catch {
       setCopied(`Couldn't copy ${label.toLowerCase()}. Please select and copy it.`);
     }
-    window.setTimeout(() => setCopied(""), 2600);
+    if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => setCopied(""), 2600);
   };
 
   const updateField = (field: ContactField, value: string) => {

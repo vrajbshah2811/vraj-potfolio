@@ -408,6 +408,7 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
           <motion.button
             type="button"
             className={`keycap ${activeKeys.includes(key) ? "pressed" : ""}`}
+            data-sound-exempt="true"
             key={key}
             aria-label={`Play ${key} note`}
             aria-pressed={activeKeys.includes(key)}
@@ -508,6 +509,7 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
             {musicalKeys.map(key => (
               <button
                 type="button"
+                data-sound-exempt="true"
                 key={key}
                 aria-label={`Play ${key} note`}
                 aria-pressed={activeKeys.includes(key)}
