@@ -1024,6 +1024,15 @@ body{background:var(--background);color:var(--foreground)}
 	.hero-bottom .down-arrow{animation:none}
 	.skill-card-inner{transition:none}
 }
+@media(max-width:700px){
+	.standard-page{padding-top:56px;padding-bottom:64px}
+	.standard-page .page-heading{margin-bottom:28px}
+	.standard-page .page-heading .page-title{margin:14px 0}
+	.standard-page .page-heading .section-lead{font-size:.98rem;line-height:1.55}
+	.project-filter-row{gap:7px;margin-bottom:22px}
+	.project-filter-row .filter-button{padding:8px 10px}
+	.project-grid{gap:14px}
+}
 :root[data-theme="light"] .generative-art-card{color:var(--foreground)}
 :root[data-theme="light"] .generative-art-description{color:var(--muted)}
 :root[data-theme="light"] .generative-art-description span{color:var(--muted)}
