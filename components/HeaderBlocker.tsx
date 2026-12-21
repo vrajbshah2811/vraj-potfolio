@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -23,7 +24,15 @@ export function HeaderBlocker() {
 		<>
 			<header className="site-header">
 				<Link href="/" className="brand" aria-label="Vraj Shah, home">
-					Vraj<span>.</span>
+					<Image
+						className="brand-avatar"
+						src="/vraj%20img.jpeg"
+						alt="Vraj Shah as a child"
+						width={32}
+						height={32}
+						sizes="32px"
+						priority
+					/>
 				</Link>
 				<button
 					className="mobile-menu-toggle"

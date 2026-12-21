@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description: pageDescription,
     images: ["/og-image.svg"],
   },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: { url: "/vraj%20img.jpeg", type: "image/jpeg" } },
 };
 
 const personJsonLd = {

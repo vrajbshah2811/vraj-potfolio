@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { playground, site } from "@/lib/content";
 import { YellowHoodieMascot } from "./YellowHoodieMascot";
+import { InteractiveCat } from "./InteractiveCat";
 import { useSound } from "./SoundProvider";
 import { GenerativeArtMachine } from "./GenerativeArtMachine";
 
@@ -600,6 +601,7 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
 
   const buildingCard = (
     <motion.article key="building" className="play-card small-play-card building-card" whileHover={reducedMotion ? undefined : { y: -4 }}>
+      <InteractiveCat />
       <div className="play-card-head"><span>09 / NOW BUILDING</span></div>
       <p className="building-text">{playground.nowBuilding}</p>
       <span className="live-dot">● ALWAYS LEARNING</span>
