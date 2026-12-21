@@ -61,16 +61,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 				<ThemeProvider>
 					<SoundProvider>
 						<SplashCursor
-							colors={["#C987FF", "#6266FF", "#FFD04A"]}
-							rainbow={false}
-							size={0.45}
-							force={0.55}
-							swirl={1.5}
-							trail={0.65}
-							intensity={0.55}
-							glow={0.12}
+							rainbow
+							size={1}
+							force={1}
+							swirl={3}
+							trail={1}
 							quality="low"
-							clickSplash={true}
+							clickSplash
 							intro={false}
 							theme="dark"
 							zIndex={5}
