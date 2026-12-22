@@ -70,42 +70,6 @@ void main() {
   vec3 base = texture(uTarget, vUv).xyz;
   outColor = vec4(base + exp(-dot(d, d) / radius) * color, 1.0);
 }`,
-  burst: `uniform sampler2D uTarget;
-uniform float aspectRatio;
-uniform vec2 point;
-uniform float radius;
-uniform float strength;
-uniform float seed;
-void main() {
-  vec2 d = (vUv - point) * vec2(aspectRatio, 1.0);
-  float distance = length(d);
-  vec2 direction = d / max(distance, 0.00001);
-  float angle = atan(d.y, d.x);
-  float petals = 0.78 + 0.22 * sin(angle * 5.0 + seed) * sin(angle * 3.0 - seed * 1.7);
-  vec2 twist = vec2(-direction.y, direction.x) * 0.3 * sin(angle * 4.0 + seed * 2.3);
-  float falloff = exp(-dot(d, d) / radius) * distance / sqrt(radius);
-  outColor = vec4(texture(uTarget, vUv).xy + (direction * petals + twist) * falloff * strength, 0.0, 1.0);
-}`,
-  crown: `uniform sampler2D uTarget;
-uniform float aspectRatio;
-uniform vec2 point;
-uniform float radius;
-uniform vec3 colorA;
-uniform vec3 colorB;
-uniform float seed;
-void main() {
-  vec2 d = (vUv - point) * vec2(aspectRatio, 1.0);
-  vec3 ink = exp(-dot(d, d) / (radius * 0.45)) * colorA;
-  for (int i = 0; i < 7; i++) {
-    float index = float(i);
-    float angle = seed + index * 0.8975979 + sin(seed * 3.0 + index * 1.9) * 0.35;
-    float reach = sqrt(radius) * (0.75 + 0.45 * fract(sin(seed * 7.1 + index * 3.7) * 43.7));
-    float drop = radius * (0.08 + 0.12 * fract(sin(seed * 2.9 + index * 5.3) * 31.9));
-    vec2 q = d - vec2(cos(angle), sin(angle)) * reach;
-    ink += exp(-dot(q, q) / drop) * mix(colorA, colorB, fract(index * 0.37 + 0.2));
-  }
-  outColor = vec4(texture(uTarget, vUv).xyz + ink, 1.0);
-}`,
   advection: `uniform sampler2D uVelocity;
 uniform sampler2D uSource;
 uniform vec2 texelSize;
@@ -266,7 +230,6 @@ function SplashCursor({
   shading = 1,
   glow = 0,
   quality = 'high',
-  clickSplash = true,
   intro = true,
   contained = false,
   theme = 'dark',
@@ -291,7 +254,6 @@ function SplashCursor({
     shading: clamp(shading, 0, 1),
     glow: clamp(glow, 0, 1),
     quality: QUALITY[quality] ? quality : 'high',
-    clickSplash,
     contained,
     light: theme === 'light'
   };
@@ -637,35 +599,6 @@ function SplashCursor({
       pointer.py = pointer.y;
     };
 
-    const burst = (x, y, now) => {
-      const s = settingsRef.current;
-      const seed = Math.random() * Math.PI * 2;
-      const aspect = canvas.width / canvas.height;
-      let u = use('burst');
-      gl.uniform1i(u.uTarget, velocity.read.attach(0));
-      gl.uniform1f(u.aspectRatio, aspect);
-      gl.uniform2f(u.point, x, y);
-      gl.uniform1f(u.radius, radiusFor(3));
-      gl.uniform1f(u.strength, 1100 * s.force);
-      gl.uniform1f(u.seed, seed);
-      blit(velocity.write);
-      velocity.swap();
-      const offset = Math.random();
-      const amount = 1.6 * s.intensity;
-      const first = inkFor(colorAt(offset, now), amount);
-      const second = inkFor(colorAt(offset + 0.3, now), amount);
-      u = use('crown');
-      gl.uniform1i(u.uTarget, dye.read.attach(0));
-      gl.uniform1f(u.aspectRatio, aspect);
-      gl.uniform2f(u.point, x, y);
-      gl.uniform1f(u.radius, radiusFor(1.6));
-      gl.uniform3f(u.colorA, first[0], first[1], first[2]);
-      gl.uniform3f(u.colorB, second[0], second[1], second[2]);
-      gl.uniform1f(u.seed, seed);
-      blit(dye.write);
-      dye.swap();
-    };
-
     const step = dt => {
       const s = settingsRef.current;
       const iterations = QUALITY[s.quality].iterations;
@@ -786,7 +719,6 @@ function SplashCursor({
     };
 
     const pointers = new Map();
-    const bursts = [];
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const introPointer = { x: 0, y: 0, px: 0, py: 0, ready: false, moved: false, offset: Math.random() };
     let introStart = introRef.current && !reduced ? performance.now() + 150 : -1;
@@ -832,7 +764,6 @@ function SplashCursor({
         pointer.moved = false;
         flush(pointer, dt, now);
       });
-      bursts.splice(0).forEach(point => burst(point.x, point.y, now));
       step(dt);
       render();
       const quiet = (2.2 * s.trail + 0.4) * 1000;
@@ -879,25 +810,13 @@ function SplashCursor({
       wake();
     };
 
-    const press = (clientX, clientY) => {
-      if (!settingsRef.current.clickSplash) return;
-      const point = locate(clientX, clientY);
-      if (!point) return;
-      bursts.push(point);
-      wake();
-    };
-
     const onPointerMove = event => {
       if (event.pointerType !== 'touch') track(`p${event.pointerId}`, event.clientX, event.clientY);
-    };
-    const onPointerDown = event => {
-      if (event.pointerType !== 'touch') press(event.clientX, event.clientY);
     };
     const onTouchStart = event => {
       Array.from(event.changedTouches).forEach(touch => {
         pointers.delete(`t${touch.identifier}`);
         track(`t${touch.identifier}`, touch.clientX, touch.clientY);
-        press(touch.clientX, touch.clientY);
       });
     };
     const onTouchMove = event => {
@@ -920,7 +839,6 @@ function SplashCursor({
     const onRestored = () => setGeneration(value => value + 1);
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('touchend', onTouchEnd, { passive: true });
@@ -936,7 +854,6 @@ function SplashCursor({
       disposed = true;
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('touchend', onTouchEnd);

@@ -67,7 +67,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 							swirl={3}
 							trail={1}
 							quality="low"
-							clickSplash
 							intro={false}
 							theme="dark"
 							zIndex={5}
