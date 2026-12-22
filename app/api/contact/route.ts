@@ -31,8 +31,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Please review the form fields.", errors }, { status: 422 });
   }
 
-  const endpoint = process.env.FORMSPREE_ENDPOINT?.trim();
-  if (!endpoint || !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint)) {
+  const endpoint = process.env.FORMSPREE_ENDPOINT?.trim() || "https://formspree.io/f/myejnryq";
+  if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint)) {
     return NextResponse.json(
       { message: "The contact form email service isn't configured yet. Please email me directly instead." },
       { status: 503 },
