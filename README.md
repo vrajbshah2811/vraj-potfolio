@@ -21,17 +21,19 @@ All personal copy and project links live in `lib/content.ts`. Replace the GitHub
 Replace `public/resume.pdf` with your latest PDF resume, keeping the filename `resume.pdf`.
 
 ## Contact form
-The contact form uses Formspree. Create a form at https://formspree.io, copy its endpoint, then:
-1. Copy `.env.example` to `.env.local`.
-2. Set `NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/YOUR_FORM_ID`.
-3. Restart the dev server.
-Until configured, the form displays a friendly setup message and the mailto link still works.
+The contact form submits to the server-side `/api/contact` route, which validates the fields and forwards them to Formspree. To enable email delivery:
+1. Create a Formspree form at https://formspree.io and set its notification recipient to `vrajshah803@gmail.com`.
+2. Verify that recipient address with Formspree and copy the form endpoint, such as `https://formspree.io/f/your-form-id`.
+3. Copy `.env.example` to `.env.local` and set `FORMSPREE_ENDPOINT` to the real endpoint.
+4. Restart the development server.
+
+For production, add `FORMSPREE_ENDPOINT` as an environment variable in the Vercel project settings for Production (and Preview if desired), then redeploy. Keep it server-side; do not use a `NEXT_PUBLIC_` prefix. Until the endpoint and recipient are configured and verified, submissions return an error and the email link remains available as a fallback.
 
 ## Deploy to Vercel
 1. Push the project to GitHub.
 2. Import the repository at https://vercel.com/new.
 3. Keep the default Next.js build settings.
-4. Add `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in Vercel Project Settings → Environment Variables if using Formspree.
+4. Add `FORMSPREE_ENDPOINT` in Vercel Project Settings → Environment Variables if using Formspree.
 5. Deploy.
 
 ## Notes

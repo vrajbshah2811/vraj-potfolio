@@ -3,13 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { site } from "@/lib/content";
+import { validateContactForm, type ContactField, type ContactFieldErrors, type ContactFormInput } from "@/lib/contact-validation";
 import { YellowHoodieMascot } from "./YellowHoodieMascot";
 
-type ContactField = "name" | "email" | "subject" | "message";
-type ContactForm = Record<ContactField, string>;
 type FormNotice = { kind: "success" | "error"; message: string } | null;
 
-const initialForm: ContactForm = { name: "", email: "", subject: "", message: "" };
+const initialForm: ContactFormInput = { name: "", email: "", subject: "", message: "" };
+
+function getResponseMessage(payload: unknown): string | null {
+  if (typeof payload !== "object" || payload === null || !("message" in payload)) return null;
+  return typeof payload.message === "string" ? payload.message : null;
+}
 
 function isRealGithubUrl(url: string) {
   return /^https:\/\/github\.com\/[^/]+(?:\/.*)?$/.test(url)
@@ -34,8 +38,8 @@ function ContactIcon({ name }: { name: "email" | "phone" | "location" | "linkedi
 
 export function ContactExperience() {
   const reducedMotion = useReducedMotion();
-  const [form, setForm] = useState<ContactForm>(initialForm);
-  const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
+  const [form, setForm] = useState<ContactFormInput>(initialForm);
+  const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [notice, setNotice] = useState<FormNotice>(null);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState("");
@@ -68,12 +72,7 @@ export function ContactExperience() {
   };
 
   const validate = () => {
-    const next: Partial<Record<ContactField, string>> = {};
-    if (!form.name.trim()) next.name = "Please enter your name.";
-    if (!form.email.trim()) next.email = "Please enter your email address.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = "Enter a valid email address.";
-    if (!form.subject.trim()) next.subject = "Please add a subject.";
-    if (!form.message.trim()) next.message = "Please write a short message.";
+    const next = validateContactForm(form);
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -82,30 +81,34 @@ export function ContactExperience() {
     event.preventDefault();
     if (submitting || !validate()) return;
 
-    const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim();
-    if (!endpoint) {
-      setNotice({
-        kind: "error",
-        message: "The contact form isn't connected yet. Please email me directly using the email card.",
-      });
-      return;
-    }
-
     setSubmitting(true);
     setNotice(null);
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      let payload: unknown = null;
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
+      }
+
       if (!response.ok) {
-        setNotice({ kind: "error", message: "Your message couldn't be sent. Please try again or email me directly." });
+        setNotice({
+          kind: "error",
+          message: getResponseMessage(payload) ?? "Your message couldn't be sent. Please try again or email me directly.",
+        });
         return;
       }
       setForm(initialForm);
       setErrors({});
-      setNotice({ kind: "success", message: "Your message is on its way. Thanks for reaching out!" });
+      setNotice({
+        kind: "success",
+        message: getResponseMessage(payload) ?? "Your message was submitted. Thanks for reaching out!",
+      });
     } catch {
       setNotice({ kind: "error", message: "A connection issue stopped your message from sending. Please try again or email me directly." });
     } finally {
@@ -197,32 +200,27 @@ export function ContactExperience() {
               <h2 id="contact-form-title">Let&apos;s start a conversation.</h2>
               <p>Tell me a little about what you have in mind.</p>
             </div>
-            {!process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() && (
-              <p className="contact-config-note">
-                The form is awaiting an endpoint. Set <code>NEXT_PUBLIC_FORMSPREE_ENDPOINT</code> to enable sending, or email me directly.
-              </p>
-            )}
             <form className="contact-page-form" noValidate onSubmit={submitForm}>
               <div className="contact-form-row">
                 <label>
                   Full Name
-                  <input name="name" autoComplete="name" value={form.name} onChange={event => updateField("name", event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} placeholder="Your name" />
+                  <input name="name" autoComplete="name" required maxLength={100} value={form.name} onChange={event => updateField("name", event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} placeholder="Your name" />
                   {errors.name && <span className="contact-field-error" id="contact-name-error">{errors.name}</span>}
                 </label>
                 <label>
                   Email Address
-                  <input name="email" type="email" autoComplete="email" value={form.email} onChange={event => updateField("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} placeholder="you@example.com" />
+                  <input name="email" type="email" autoComplete="email" required maxLength={254} value={form.email} onChange={event => updateField("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} placeholder="you@example.com" />
                   {errors.email && <span className="contact-field-error" id="contact-email-error">{errors.email}</span>}
                 </label>
               </div>
               <label>
                 Subject
-                <input name="subject" value={form.subject} onChange={event => updateField("subject", event.target.value)} aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "contact-subject-error" : undefined} placeholder="What would you like to discuss?" />
+                <input name="subject" required maxLength={150} value={form.subject} onChange={event => updateField("subject", event.target.value)} aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? "contact-subject-error" : undefined} placeholder="What would you like to discuss?" />
                 {errors.subject && <span className="contact-field-error" id="contact-subject-error">{errors.subject}</span>}
               </label>
               <label>
                 Message
-                <textarea name="message" rows={5} value={form.message} onChange={event => updateField("message", event.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined} placeholder="A few details about your idea..." />
+                <textarea name="message" rows={5} required minLength={10} maxLength={5000} value={form.message} onChange={event => updateField("message", event.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined} placeholder="A few details about your idea..." />
                 {errors.message && <span className="contact-field-error" id="contact-message-error">{errors.message}</span>}
               </label>
               {notice && <p className={`contact-form-notice ${notice.kind}`} role={notice.kind === "error" ? "alert" : "status"}>{notice.message}</p>}
