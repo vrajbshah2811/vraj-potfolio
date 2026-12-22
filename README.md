@@ -18,7 +18,7 @@ A playful, original, Josh Comeau-inspired portfolio built with Next.js App Route
 All personal copy and project links live in `lib/content.ts`. Replace the GitHub placeholder URL with your real GitHub profile and repository URLs.
 
 ## Resume
-Replace `public/resume.pdf` with your latest PDF resume, keeping the filename `resume.pdf`.
+The homepage download button serves `public/vraj-resume.jpeg` as `Vraj-Shah-Resume.jpeg`. Replace that image with your original resume to update the download.
 
 ## Contact form
 The contact form submits to the server-side `/api/contact` route, which validates the fields and forwards them to Formspree. The supplied Formspree endpoint is the server-side default; set `FORMSPREE_ENDPOINT` in `.env.local` to override it locally.
