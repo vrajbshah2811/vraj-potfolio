@@ -49,7 +49,6 @@
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = (t) => t * t * (3 - 2 * t);
-  const isTouchViewport = () => window.matchMedia('(pointer: coarse)').matches;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
@@ -1028,11 +1027,7 @@
   const css = document.createElement('style');
   css.textContent = 'html.ksnow-over,html.ksnow-over *{cursor:grab!important}html.ksnow-hold,html.ksnow-hold *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important}';
 
-  function onResize() {
-    const nextWidth = document.documentElement.clientWidth;
-    if (W && isTouchViewport() && nextWidth === W) return;
-    sizeCanvas(); fillFlakes(); scan(); shapeGround(); hangLights();
-  }
+  function onResize() { sizeCanvas(); fillFlakes(); scan(); shapeGround(); hangLights(); }
 
   function start() {
     if (running) return;
