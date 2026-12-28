@@ -988,6 +988,7 @@
       button[aria-pressed=true] .slash{display:none}
       p{margin:0;background:#071a2b;color:#fff;padding:10px 14px;border-radius:12px;max-width:min(250px,calc(100vw - 110px));opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
       p.show{opacity:1;transform:none}
+      @media(max-width:700px){:host{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;display:flex;width:100%;justify-content:flex-end;box-sizing:border-box;padding:8px 16px max(16px,env(safe-area-inset-bottom))}p{display:none!important}}
       @media (prefers-reduced-motion:reduce){*{transition:none!important}}
     </style>
     <div class="row"><button type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4.2 12 6.6l2.5-2.4M9.5 19.8l2.5-2.4 2.5 2.4M4 11l3.2-1.7L6.8 5.6M20 13l-3.2 1.7.4 3.7M20 11l-3.2-1.7.4-3.7M4 13l3.2 1.7-.4 3.7"/><path class="slash" d="M3.5 20.5l17-17" stroke-width="2.4"/></svg></button><p role="status"></p></div>`;

@@ -1117,3 +1117,37 @@ body{background:var(--background);color:var(--foreground)}
 	.art-main-screen:after,.machine-powered .art-led-row i{animation:none!important}
 	.art-main-screen,.art-power-button,.art-generated-wave{transition:none!important}
 }
+
+.sound-toggle-icon{display:none}
+@media(max-width:700px){
+	.header-blocker{height:72px}
+	.site-header{height:72px;min-height:72px;gap:8px}
+	.site-header .brand{display:grid;width:44px;height:44px;flex:0 0 44px;place-items:center}
+	.header-controls{gap:6px;margin-right:4px}
+	.site-header .mobile-menu-toggle,.site-header .icon-button,.site-header .sound-toggle{width:44px;height:44px;min-width:44px;min-height:44px}
+	.site-header .sound-toggle{display:grid;place-items:center;padding:0}
+	.sound-toggle-label{display:none}
+	.sound-toggle-icon{display:inline;font-size:1rem}
+	.site-header nav a{display:flex;min-height:44px;align-items:center}
+}
+@media(max-width:600px){
+	.contact-page{padding-top:34px}
+	.contact-hero-art{min-height:clamp(220px,60vw,260px)}
+	.contact-mascot{width:74px;margin-top:-18px}
+	.contact-info-card{gap:10px}
+	.contact-card-actions{gap:8px}
+	.contact-card-actions button,.contact-card-actions a{width:44px;height:44px}
+	.contact-card-value{overflow-wrap:anywhere}
+	.contact-page-form input,.contact-page-form textarea{min-height:48px}
+	.contact-submit-button{min-height:52px}
+	.project-filter-row .filter-button{min-height:42px}
+	.game-reset,.mute-button{min-height:40px}
+	.rps-actions button{min-height:44px}
+	.desk-mode-switch button{min-height:36px}
+	.height-actions button{width:40px;height:40px}
+}
+@media(max-width:360px){
+	.contact-page{padding-right:14px;padding-left:14px}
+	.contact-info-card{padding:12px}
+	.contact-card-actions button,.contact-card-actions a{width:40px;height:40px}
+}

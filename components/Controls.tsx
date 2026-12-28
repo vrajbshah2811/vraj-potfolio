@@ -20,5 +20,11 @@ export function ThemeToggle() {
 
 export function SoundToggle() {
   const { enabled, toggle } = useSound();
-  return <button className="text-button" type="button" onClick={toggle}>{enabled ? "Disable sounds" : "Enable sounds"}</button>;
+  const label = enabled ? "Disable sounds" : "Enable sounds";
+  return (
+    <button className="text-button sound-toggle" type="button" aria-label={label} title={label} onClick={toggle}>
+      <span className="sound-toggle-label">{label}</span>
+      <span className="sound-toggle-icon" aria-hidden="true">{enabled ? "♫" : "♪"}</span>
+    </button>
+  );
 }
