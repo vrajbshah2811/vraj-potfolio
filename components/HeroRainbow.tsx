@@ -353,11 +353,6 @@ export function HeroRainbow() {
         </div>
       </div>
 
-      <a className="hero-bottom" href="#about" aria-label="Scroll to About section">
-        <span>SCROLL TO EXPLORE</span>
-        <span className="down-arrow">↓</span>
-      </a>
-
       <style jsx>{`
         .hero-split {
           min-height: calc(100svh - 82px);
@@ -542,30 +537,6 @@ export function HeroRainbow() {
         .sparkle-two { top: 20%; right: 12%; }
         .sparkle-three { bottom: 15%; left: 10%; }
 
-        .hero-bottom {
-          position: absolute;
-          bottom: 22px;
-          left: 50%;
-          transform: translateX(-50%);
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          color: var(--hero-location);
-          font-size: .65rem;
-          letter-spacing: .17em;
-          z-index: 5;
-        }
-
-        .down-arrow {
-          color: var(--hero-arrow);
-          font-size: 1.2rem;
-          animation: arrow-down 1.2s infinite ease-in-out;
-        }
-
-        @keyframes arrow-down {
-          50% { transform: translateY(6px); }
-        }
-
         @media(max-width: 850px) {
           .hero-split {
             min-height: 0;
@@ -650,10 +621,6 @@ export function HeroRainbow() {
             padding: 8px 10px;
             top: 57%;
           }
-
-          .hero-bottom {
-            bottom: 12px;
-          }
         }
 
         @media(max-width: 850px) and (min-width: 700px) and (orientation: landscape) {
@@ -710,12 +677,6 @@ export function HeroRainbow() {
           .hero-visual {
             min-height: 300px;
             margin-top: 0;
-          }
-        }
-
-        @media(prefers-reduced-motion: reduce) {
-          .down-arrow {
-            animation: none;
           }
         }
       `}</style>

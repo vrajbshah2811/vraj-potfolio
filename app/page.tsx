@@ -85,7 +85,7 @@ export default function Home() {
               <p className="hero-role">{site.role} <span>·</span> {site.location}</p>
               <p>{site.intro}</p>
               {site.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <a className="button button-secondary home-resume-link" href="/vraj-resume.jpeg" download="Vraj-Shah-Resume.jpeg">Download resume ↓</a>
+              <a className="button button-secondary home-resume-link" href="/vraj-resume.jpeg" download="Vraj-Shah-Resume.jpeg">Resume</a>
             </div>
           </div>
         </Reveal>
