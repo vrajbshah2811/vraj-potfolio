@@ -211,7 +211,11 @@ export function MonochromeUniverse() {
       const previousWidth = width;
       const previousHeight = height;
       const previousSurface = snowSurface;
-      width = window.innerWidth;
+      const nextWidth = window.innerWidth;
+      if (previousWidth > 0 && window.matchMedia("(pointer: coarse)").matches && nextWidth === previousWidth) {
+        return;
+      }
+      width = nextWidth;
       height = window.innerHeight;
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
