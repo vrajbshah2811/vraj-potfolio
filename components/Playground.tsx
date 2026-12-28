@@ -474,14 +474,24 @@ export function Playground({ showIntro = true }: { showIntro?: boolean }) {
   );
 
   const deskCard = (
-    <motion.article key="desk" className={`play-card desk-card desk-mode-${deskMode.toLowerCase()}`} data-desk-mode={deskMode.toLowerCase()} whileHover={reducedMotion ? undefined : { y: -3 }}>
+    <motion.article
+      key="desk"
+      className={`play-card desk-card desk-mode-${deskMode.toLowerCase()}`}
+      data-desk-mode={deskMode.toLowerCase()}
+      whileHover={reducedMotion ? undefined : { y: -3 }}
+    >
       <div className="play-card-head"><span>08 / THE DESK</span><span>MY WORKSPACE</span></div>
       <div className="desk-mode-switch" role="group" aria-label="Workspace lighting mode">
         {(["Focus", "Coding", "Chill"] as const).map(mode => (
           <button type="button" key={mode} className={deskMode === mode ? "is-active" : ""} aria-pressed={deskMode === mode} onClick={() => changeDeskMode(mode)}>{mode}</button>
         ))}
       </div>
-      <div className="desk-scene" role="group" aria-label="Interactive developer desk">
+      <div
+        className="desk-scene"
+        data-no-snow
+        role="group"
+        aria-label="Interactive developer desk"
+      >
         <div className="desk-lamp" aria-hidden="true"><i /><span /></div>
         <div className="desk-monitor">
           <button

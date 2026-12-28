@@ -51,10 +51,6 @@ export function HeroRainbow() {
 
   return (
     <section className="hero-split">
-      <div className="hero-bg" />
-      <div className="hero-mountain mountain-one" />
-      <div className="hero-mountain mountain-two" />
-
       <div className="hero-layout">
 
         {/* LEFT: YOUR NAME AND INTRODUCTION */}
@@ -367,38 +363,11 @@ export function HeroRainbow() {
           min-height: calc(100svh - 82px);
           position: relative;
           overflow: hidden;
-          background: var(--hero-background);
+          background: transparent;
           color: var(--foreground);
           isolation: isolate;
           display: flex;
           align-items: flex-start;
-        }
-
-        .hero-bg {
-          position: absolute;
-          inset: 0;
-          background: var(--hero-background);
-          z-index: -3;
-        }
-
-        .hero-mountain {
-          position: absolute;
-          pointer-events: none;
-          z-index: -2;
-        }
-
-        .mountain-one {
-          inset: auto -5% 15%;
-          height: 48%;
-          background: var(--hero-mountain);
-          clip-path: polygon(0 25%, 12% 5%, 25% 35%, 38% 15%, 52% 42%, 66% 18%, 81% 40%, 93% 10%, 100% 25%, 100% 100%, 0 100%);
-        }
-
-        .mountain-two {
-          inset: auto -5% -2%;
-          height: 35%;
-          background: var(--hero-mountain-back);
-          clip-path: polygon(0 30%, 14% 55%, 28% 90%, 43% 60%, 58% 40%, 72% 70%, 88% 35%, 100% 20%, 100% 100%, 0 100%);
         }
 
         .hero-layout {

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import "./interactive.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SoundProvider } from "@/components/SoundProvider";
 import { HeaderBlocker } from "@/components/HeaderBlocker";
 import { CustomCursor } from "@/components/CustomCursor";
+import { MonochromeUniverse } from "@/components/MonochromeUniverse";
 import { FooterPeek } from "@/components/FooterPeek";
-import { PageTransition } from "@/components/PageTransition";
 import SplashCursor from "@/components/SplashCursor";
 import { site } from "@/lib/content";
 import { siteUrl } from "@/lib/seo";
@@ -58,7 +59,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 				/>
 			</head>
 			<body>
+				<Script
+					src="/kadders-snow.js"
+					data-until="2027-01-02"
+					data-density="0.6"
+					data-marked-only="on"
+					data-lights="off"
+					strategy="afterInteractive"
+				/>
 				<ThemeProvider>
+					<MonochromeUniverse />
 					<SoundProvider>
 						<SplashCursor
 							rainbow
@@ -73,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 						/>
 						<CustomCursor />
 						<HeaderBlocker />
-						<PageTransition>{children}</PageTransition>
+						{children}
 						<FooterPeek />
 					</SoundProvider>
 				</ThemeProvider>
